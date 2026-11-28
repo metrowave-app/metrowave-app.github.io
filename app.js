@@ -124,7 +124,7 @@ const sources = {
   spotify: { name: "Spotify", detail: "Bring your library along", icon: "spotify" },
 };
 const art = document.querySelector(".hero-art");
-const recordButton = art.querySelector(".record-button");
+const recordButton = art.querySelector(".vinyl-label");
 
 recordButton.addEventListener("click", () => {
   const paused = art.dataset.recordMotion === "playing";
@@ -132,11 +132,12 @@ recordButton.addEventListener("click", () => {
   const action = paused ? "Resume record animation" : "Pause record animation";
   recordButton.setAttribute("aria-label", action);
   recordButton.title = action;
-  recordButton.firstElementChild.className = paused ? "icon icon-play" : "icon icon-pause";
 });
 
 function updateRecordButton() {
-  recordButton.hidden = reducedMotion.matches;
+  recordButton.disabled = reducedMotion.matches;
+  if (reducedMotion.matches) recordButton.setAttribute("aria-hidden", "true");
+  else recordButton.removeAttribute("aria-hidden");
 }
 
 art.dataset.recordMotion = "playing";
@@ -168,7 +169,6 @@ const sourceCards = document.querySelector("#source-cards");
 const cards = [...sourceCards.querySelectorAll(".source-card")];
 const carouselControls = document.querySelector(".source-carousel-controls");
 const carouselOptions = [...carouselControls.querySelectorAll("[data-slide]")];
-const carouselPlayback = carouselControls.querySelector(".source-carousel-playback");
 let activeSource = 0;
 let carouselPaused = false;
 let carouselInView = false;
@@ -193,34 +193,21 @@ function scheduleSourceChange() {
   }, 5000);
 }
 
-function updateCarouselPlayback() {
-  const action = carouselPaused ? "Resume automatic source changes" : "Pause automatic source changes";
-  carouselPlayback.setAttribute("aria-label", action);
-  carouselPlayback.title = action;
-  carouselPlayback.firstElementChild.className = carouselPaused ? "icon icon-play" : "icon icon-pause";
-  carouselPlayback.hidden = reducedMotion.matches;
-  scheduleSourceChange();
-}
-
 function updateCarouselLayout() {
   const useCarousel = carouselLayout.matches;
   sourceCards.toggleAttribute("data-carousel", useCarousel);
   carouselControls.hidden = !useCarousel;
   if (useCarousel) showSource(activeSource);
   else cards.forEach((card) => card.removeAttribute("aria-hidden"));
-  updateCarouselPlayback();
+  scheduleSourceChange();
 }
 
 carouselControls.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
-  if (button === carouselPlayback) {
-    carouselPaused = !carouselPaused;
-  } else {
-    carouselPaused = true;
-    showSource(Number(button.dataset.slide));
-  }
-  updateCarouselPlayback();
+  carouselPaused = true;
+  showSource(Number(button.dataset.slide));
+  scheduleSourceChange();
 });
 
 const carouselObserver = new IntersectionObserver(([entry]) => {
@@ -229,6 +216,6 @@ const carouselObserver = new IntersectionObserver(([entry]) => {
 }, { threshold: .35 });
 carouselObserver.observe(sourceCards);
 carouselLayout.addEventListener("change", updateCarouselLayout);
-reducedMotion.addEventListener("change", updateCarouselPlayback);
+reducedMotion.addEventListener("change", scheduleSourceChange);
 document.addEventListener("visibilitychange", scheduleSourceChange);
 updateCarouselLayout();
