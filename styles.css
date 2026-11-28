@@ -185,12 +185,12 @@ button { font: inherit; cursor: pointer; }
 .hero-copy > p { margin-top: 28px; max-width: 420px; color: var(--muted); font-size: clamp(1.03rem, 1.7vw, 1.22rem); }
 .button-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 29px; }
 .hero-art {
-  --art-surface: #271842;
-  --art-caption: #e8dafa;
-  --art-orbit: #c6aefa70;
-  --art-accent: #b99dfa;
-  --art-flower: #dcd0ff;
-  --art-ink: #27143e;
+  --art-surface: var(--peach);
+  --art-caption: var(--art-ink);
+  --art-orbit: #a4573770;
+  --art-accent: var(--peach);
+  --art-flower: #d58e6d;
+  --art-ink: #62361f;
   position: relative;
   isolation: isolate;
   display: flex;

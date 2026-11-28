@@ -118,6 +118,31 @@ navigation.addEventListener("click", (event) => {
 window.addEventListener("hashchange", markCurrentLink);
 markCurrentLink();
 
+const sourceChangeDelay = 3000;
+
+function startSourceCycle(target, canAdvance, advance) {
+  let inView = false;
+  let timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!inView || reducedMotion.matches || document.hidden || !canAdvance()) return;
+    timer = setTimeout(() => {
+      advance();
+      schedule();
+    }, sourceChangeDelay);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .35;
+    schedule();
+  }, { threshold: .35 });
+  observer.observe(target);
+  reducedMotion.addEventListener("change", schedule);
+  document.addEventListener("visibilitychange", schedule);
+  return schedule;
+}
+
 const sources = {
   soundcloud: { name: "SoundCloud", detail: "Explore the built-in catalog", icon: "soundcloud" },
   youtube: { name: "YouTube Music", detail: "Search for songs and play them", icon: "youtubemusic" },
@@ -144,15 +169,18 @@ art.dataset.recordMotion = "playing";
 reducedMotion.addEventListener("change", updateRecordButton);
 updateRecordButton();
 
-const artTitle = art.querySelector(".art-player-text strong");
-const artDetail = art.querySelector(".art-player-text span");
+const artText = art.querySelector(".art-player-text");
+const artTitle = artText.querySelector("strong");
+const artDetail = artText.querySelector("span");
 const artIcon = art.querySelector(".art-source .icon");
 const picker = art.querySelector(".source-picker");
 const sourceButtons = [...picker.querySelectorAll("button")];
+let activeArtSource = 0;
+let artSourceSelectedManually = false;
 
-picker.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
-  if (!button || button.getAttribute("aria-pressed") === "true") return;
+function showArtSource(index) {
+  activeArtSource = index;
+  const button = sourceButtons[index];
   const key = button.dataset.source;
   const source = sources[key];
 
@@ -161,6 +189,21 @@ picker.addEventListener("click", (event) => {
   artTitle.textContent = source.name;
   artDetail.textContent = source.detail;
   artIcon.className = "icon icon-" + source.icon;
+}
+
+const scheduleArtSourceChange = startSourceCycle(
+  art,
+  () => !artSourceSelectedManually,
+  () => showArtSource((activeArtSource + 1) % sourceButtons.length),
+);
+
+picker.addEventListener("click", (event) => {
+  const index = sourceButtons.indexOf(event.target.closest("button"));
+  if (index === -1) return;
+  artSourceSelectedManually = true;
+  artText.setAttribute("aria-live", "polite");
+  if (activeArtSource !== index) showArtSource(index);
+  scheduleArtSourceChange();
 });
 picker.hidden = false;
 
@@ -171,8 +214,6 @@ const carouselControls = document.querySelector(".source-carousel-controls");
 const carouselOptions = [...carouselControls.querySelectorAll("[data-slide]")];
 let activeSource = 0;
 let carouselPaused = false;
-let carouselInView = false;
-let carouselTimer;
 
 function showSource(index) {
   activeSource = index;
@@ -184,14 +225,11 @@ function showSource(index) {
   });
 }
 
-function scheduleSourceChange() {
-  clearTimeout(carouselTimer);
-  if (!carouselLayout.matches || !carouselInView || carouselPaused || reducedMotion.matches || document.hidden) return;
-  carouselTimer = setTimeout(() => {
-    showSource((activeSource + 1) % cards.length);
-    scheduleSourceChange();
-  }, 5000);
-}
+const scheduleSourceChange = startSourceCycle(
+  sourceCards,
+  () => carouselLayout.matches && !carouselPaused,
+  () => showSource((activeSource + 1) % cards.length),
+);
 
 function updateCarouselLayout() {
   const useCarousel = carouselLayout.matches;
@@ -210,12 +248,5 @@ carouselControls.addEventListener("click", (event) => {
   scheduleSourceChange();
 });
 
-const carouselObserver = new IntersectionObserver(([entry]) => {
-  carouselInView = entry.intersectionRatio >= .35;
-  scheduleSourceChange();
-}, { threshold: .35 });
-carouselObserver.observe(sourceCards);
 carouselLayout.addEventListener("change", updateCarouselLayout);
-reducedMotion.addEventListener("change", scheduleSourceChange);
-document.addEventListener("visibilitychange", scheduleSourceChange);
 updateCarouselLayout();
