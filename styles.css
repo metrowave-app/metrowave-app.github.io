@@ -88,6 +88,7 @@ button { font: inherit; cursor: pointer; }
 .icon-x { --icon: url("./assets/icons/x.svg"); }
 .icon-download { --icon: url("./assets/icons/download.svg"); }
 .icon-github { --icon: url("./assets/icons/github.svg"); }
+.icon-globe { --icon: url("./assets/icons/globe.svg"); }
 .icon-smartphone { --icon: url("./assets/icons/smartphone.svg"); }
 .icon-apple { --icon: url("./assets/icons/apple.svg"); }
 .icon-puzzle { --icon: url("./assets/icons/puzzle.svg"); }
@@ -235,10 +236,13 @@ button { font: inherit; cursor: pointer; }
 .person { min-width: 0; display: grid; align-items: center; grid-template-columns: auto 1fr auto; gap: 15px; padding: 18px; background: var(--surface-raised); border: 1px solid var(--outline); border-radius: 28px; }
 .person:first-child { border-top-left-radius: 43px; }
 .person:last-child { border-bottom-right-radius: 43px; }
-.person:hover { background: var(--surface-low); border-radius: 20px; }
+.person[href]:hover { background: var(--surface-low); border-radius: 20px; }
 .person img { width: 62px; height: 62px; border-radius: 22px; object-fit: cover; }
 .person small { color: var(--muted); }
 .person > .icon { margin-right: 5px; }
+.person-with-links { gap: 10px; }
+.person-links { display: flex; gap: 4px; }
+.person-links .icon-button { width: 44px; height: 44px; }
 .site-footer { margin-top: clamp(51px, 8vw, 97px); border-top: 1px solid var(--outline); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; padding-block: 25px; }
 .footer-inner p { margin-top: 7px; color: var(--muted); font-size: .875rem; }
