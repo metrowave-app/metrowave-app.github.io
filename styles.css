@@ -310,7 +310,6 @@ button { font: inherit; cursor: pointer; }
 .site-footer {
   --footer-text: #f8f0ff;
   --footer-muted: #c7b7d9;
-  --footer-outline: #846a9d;
   margin-top: clamp(51px, 8vw, 97px);
   background: #171022;
   color: var(--footer-text);
@@ -340,22 +339,6 @@ button { font: inherit; cursor: pointer; }
 }
 .footer-meta a { display: inline-flex; align-items: center; min-height: 44px; justify-self: center; }
 .footer-meta a:last-child { justify-self: end; }
-.footer-signature {
-  container-type: inline-size;
-  text-align: center;
-  width: min(100% - 36px, 1450px);
-  margin-inline: auto;
-}
-.footer-signature span {
-  display: block;
-  padding-block: .02em .05em;
-  color: transparent;
-  font: 700 min(16vw, 16rem)/1 Arial, sans-serif;
-  font-size: 17.4cqi;
-  letter-spacing: .005em;
-  white-space: nowrap;
-  -webkit-text-stroke: clamp(1px, .15vw, 2px) var(--footer-outline);
-}
 @media (max-width: 660px) {
   .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-about { grid-column: 1 / -1; }
