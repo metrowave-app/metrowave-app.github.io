@@ -181,9 +181,7 @@ button { font: inherit; cursor: pointer; }
 
 .hero { min-height: 548px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(25px, 4.1vw, 62px); align-items: center; padding-block: 46px 40px; }
 .hero-copy { padding-block: 16px; }
-.chip { display: inline-flex; gap: 8px; align-items: center; padding: 7px 13px; border-radius: 12px; font-size: .875rem; font-weight: 700; }
-.hero-chip { background: var(--surface-low); color: var(--accent); }
-.hero h1 { margin-top: 20px; font-size: clamp(3.8rem, 7vw, 7.25rem); line-height: .87; font-weight: 800; letter-spacing: -.055em; }
+.hero h1 { font-size: clamp(3.8rem, 7vw, 7.25rem); line-height: .87; font-weight: 800; letter-spacing: -.055em; }
 .hero h1 span { color: var(--accent); }
 .hero-copy > p { margin-top: 28px; max-width: 420px; color: var(--muted); font-size: clamp(1.03rem, 1.7vw, 1.22rem); }
 .button-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 29px; }
