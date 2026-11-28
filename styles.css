@@ -95,7 +95,6 @@ button { font: inherit; cursor: pointer; }
 .site-header { position: sticky; top: 0; z-index: 3; background: var(--surface); }
 .nav-shell { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; min-height: 82px; border-bottom: 1px solid var(--outline); }
 .wordmark { display: inline-flex; align-items: center; gap: 9px; justify-self: start; width: fit-content; font-weight: 800; font-size: 1.42rem; letter-spacing: -.055em; line-height: 1; }
-.wordmark img { border-radius: 12px; }
 .site-nav, .header-actions { display: flex; align-items: center; gap: 6px; }
 .header-actions { justify-self: end; gap: 10px; }
 .site-nav a { display: grid; place-items: center; border-radius: 32px; min-height: 46px; padding: 0 17px; font-size: .94rem; font-weight: 700; }
@@ -155,7 +154,6 @@ button { font: inherit; cursor: pointer; }
 .art-grid { position: absolute; inset: 0; opacity: .3; background-image: radial-gradient(#b3c58d 1px, transparent 1.25px); background-size: 18px 18px; mask-image: radial-gradient(ellipse, #000 20%, transparent 87%); }
 .art-orbit { position: absolute; z-index: -1; width: 89%; height: 57%; left: 5%; top: 17%; transform: rotate(-29deg); border: 1px solid #b5c39770; border-radius: 50%; }
 .art-caption { position: absolute; inset: 24px auto auto 25px; display: inline-flex; align-items: center; gap: 9px; color: #e3ebd0; letter-spacing: .07em; font-size: .86rem; font-weight: 700; }
-.art-caption .icon { color: var(--art-accent); }
 .vinyl {
   position: absolute;
   inset: 12% auto auto 22%;
