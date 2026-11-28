@@ -296,6 +296,17 @@ button { font: inherit; cursor: pointer; }
 .footer-inner p a { text-decoration: underline; text-underline-offset: 3px; }
 .footer-inner nav { display: flex; gap: 7px 20px; flex-wrap: wrap; font-weight: 700; font-size: .9rem; }
 .footer-inner nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-signature { container-type: inline-size; text-align: center; }
+.footer-signature span {
+  display: block;
+  padding-block: .06em .12em;
+  color: transparent;
+  font: 700 min(15vw, 13rem)/1.1 Arial, sans-serif;
+  font-size: 16.4cqi;
+  letter-spacing: .005em;
+  white-space: nowrap;
+  -webkit-text-stroke: clamp(1px, .18vw, 2.5px) var(--accent);
+}
 
 @media (max-width: 1030px) {
   .wrap { width: calc(100% - 54px); }
