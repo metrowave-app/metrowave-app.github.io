@@ -70,6 +70,34 @@ button { font: inherit; cursor: pointer; }
 .skip-link { position: fixed; inset: 12px auto auto 12px; z-index: 5; transform: translateY(-160%); padding: 9px 18px; background: var(--surface-raised); border-radius: 16px; }
 .skip-link:focus { transform: none; }
 
+.site-intro {
+  --intro-duration: 1200ms;
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: var(--surface-purple);
+  color: #faf2ff;
+  pointer-events: none;
+  animation: dismiss-intro var(--intro-duration) ease-in-out both;
+}
+.intro-brand {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  font: 800 clamp(2.5rem, 7vw, 4rem)/1 var(--display);
+  letter-spacing: -.055em;
+}
+@keyframes dismiss-intro {
+  0%, 78% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes enter-intro-brand {
+  from { opacity: 0; transform: translateY(8px) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+
 .icon {
   display: inline-block;
   width: 1.25em;
@@ -298,6 +326,7 @@ button { font: inherit; cursor: pointer; }
   .source-picker { gap: 0; padding: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .intro-brand { animation: enter-intro-brand 460ms var(--motion) both; }
   :root.theme-reveal::view-transition { pointer-events: none; }
   :root.theme-reveal::view-transition-old(root),
   :root.theme-reveal::view-transition-new(root) {
@@ -317,4 +346,5 @@ button { font: inherit; cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .site-intro { animation-duration: var(--intro-duration) !important; animation-timing-function: step-end; }
 }
