@@ -78,8 +78,9 @@ button { font: inherit; cursor: pointer; }
   background: currentColor;
   mask: var(--icon) center / contain no-repeat;
 }
-.icon-cloud { --icon: url("./assets/icons/cloud.svg"); }
-.icon-circle-play { --icon: url("./assets/icons/circle-play.svg"); }
+.icon-soundcloud { --icon: url("./assets/icons/simple-icons/soundcloud.svg"); }
+.icon-youtubemusic { --icon: url("./assets/icons/simple-icons/youtubemusic.svg"); }
+.icon-spotify { --icon: url("./assets/icons/simple-icons/spotify.svg"); }
 .icon-audio-lines { --icon: url("./assets/icons/audio-lines.svg"); }
 .icon-sun { --icon: url("./assets/icons/sun.svg"); }
 .icon-moon { --icon: url("./assets/icons/moon.svg"); }

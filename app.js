@@ -79,9 +79,9 @@ window.addEventListener("hashchange", markCurrentLink);
 markCurrentLink();
 
 const sources = {
-  soundcloud: { name: "SoundCloud", detail: "Explore the built-in catalog", icon: "cloud" },
-  youtube: { name: "YouTube Music", detail: "Search for songs and play them", icon: "circle-play" },
-  spotify: { name: "Spotify", detail: "Bring your library along", icon: "audio-lines" },
+  soundcloud: { name: "SoundCloud", detail: "Explore the built-in catalog", icon: "soundcloud" },
+  youtube: { name: "YouTube Music", detail: "Search for songs and play them", icon: "youtubemusic" },
+  spotify: { name: "Spotify", detail: "Bring your library along", icon: "spotify" },
 };
 const art = document.querySelector(".hero-art");
 const vinyl = art.querySelector(".vinyl");
