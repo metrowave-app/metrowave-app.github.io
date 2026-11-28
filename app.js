@@ -162,3 +162,73 @@ picker.addEventListener("click", (event) => {
   artIcon.className = "icon icon-" + source.icon;
 });
 picker.hidden = false;
+
+const carouselLayout = matchMedia("(max-width: 760px), (pointer: coarse) and (hover: none) and (max-height: 540px)");
+const sourceCards = document.querySelector("#source-cards");
+const cards = [...sourceCards.querySelectorAll(".source-card")];
+const carouselControls = document.querySelector(".source-carousel-controls");
+const carouselOptions = [...carouselControls.querySelectorAll("[data-slide]")];
+const carouselPlayback = carouselControls.querySelector(".source-carousel-playback");
+let activeSource = 0;
+let carouselPaused = false;
+let carouselInView = false;
+let carouselTimer;
+
+function showSource(index) {
+  activeSource = index;
+  cards.forEach((card, position) => {
+    card.toggleAttribute("data-active", position === index);
+    if (position === index) card.removeAttribute("aria-hidden");
+    else card.setAttribute("aria-hidden", "true");
+    carouselOptions[position].setAttribute("aria-pressed", String(position === index));
+  });
+}
+
+function scheduleSourceChange() {
+  clearTimeout(carouselTimer);
+  if (!carouselLayout.matches || !carouselInView || carouselPaused || reducedMotion.matches || document.hidden) return;
+  carouselTimer = setTimeout(() => {
+    showSource((activeSource + 1) % cards.length);
+    scheduleSourceChange();
+  }, 5000);
+}
+
+function updateCarouselPlayback() {
+  const action = carouselPaused ? "Resume automatic source changes" : "Pause automatic source changes";
+  carouselPlayback.setAttribute("aria-label", action);
+  carouselPlayback.title = action;
+  carouselPlayback.firstElementChild.className = carouselPaused ? "icon icon-play" : "icon icon-pause";
+  carouselPlayback.hidden = reducedMotion.matches;
+  scheduleSourceChange();
+}
+
+function updateCarouselLayout() {
+  const useCarousel = carouselLayout.matches;
+  sourceCards.toggleAttribute("data-carousel", useCarousel);
+  carouselControls.hidden = !useCarousel;
+  if (useCarousel) showSource(activeSource);
+  else cards.forEach((card) => card.removeAttribute("aria-hidden"));
+  updateCarouselPlayback();
+}
+
+carouselControls.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button === carouselPlayback) {
+    carouselPaused = !carouselPaused;
+  } else {
+    carouselPaused = true;
+    showSource(Number(button.dataset.slide));
+  }
+  updateCarouselPlayback();
+});
+
+const carouselObserver = new IntersectionObserver(([entry]) => {
+  carouselInView = entry.intersectionRatio >= .35;
+  scheduleSourceChange();
+}, { threshold: .35 });
+carouselObserver.observe(sourceCards);
+carouselLayout.addEventListener("change", updateCarouselLayout);
+reducedMotion.addEventListener("change", updateCarouselPlayback);
+document.addEventListener("visibilitychange", scheduleSourceChange);
+updateCarouselLayout();

@@ -249,6 +249,22 @@ button { font: inherit; cursor: pointer; }
 .section-heading > p { margin-top: 14px; color: var(--muted); font-size: 1.07rem; }
 .source-grid, .extras, .team-grid { display: grid; gap: 12px; }
 .source-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.source-grid[data-carousel] { grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+.source-grid[data-carousel] .source-card {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(14px);
+}
+.source-grid[data-carousel] .source-card[data-active] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.source-carousel-controls { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; }
+.source-carousel-options { display: flex; gap: 4px; padding: 4px; border-radius: 40px; background: var(--surface-low); }
+.source-carousel-controls .icon-button { width: 44px; height: 44px; }
+.source-carousel-options [aria-pressed="true"] { background: var(--nav-active); color: var(--accent); }
 .source-card { color: var(--dark-text); min-height: 245px; padding: clamp(22px, 3vw, 35px); border-radius: 32px; }
 .card-peach { background: var(--peach); border-top-left-radius: 64px; }
 .card-lilac { background: var(--lilac); }
@@ -352,6 +368,10 @@ button { font: inherit; cursor: pointer; }
   .header-actions { gap: 3px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .source-grid[data-carousel] .source-card {
+    transition: opacity 280ms ease, transform 320ms var(--motion), visibility 0s linear 320ms;
+  }
+  .source-grid[data-carousel] .source-card[data-active] { transition-delay: 0s; }
   .hero-art[data-record-motion] .vinyl { animation: spin-record 16s linear infinite; }
   .hero-art[data-record-motion="paused"] .vinyl { animation-play-state: paused; }
   @keyframes spin-record { from { transform: rotate(-24deg); } to { transform: rotate(336deg); } }

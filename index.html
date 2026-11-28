@@ -75,7 +75,7 @@
         <h2 id="sources-title">Three ways to listen.</h2>
         <p>Find something new or pick up where you left off.</p>
       </div>
-      <div class="source-grid">
+      <div class="source-grid" id="source-cards">
         <article class="source-card card-peach">
           <div class="source-icon"><span class="icon icon-soundcloud"></span></div>
           <p class="card-label">Built-in catalog</p>
@@ -94,6 +94,14 @@
           <h3>Spotify</h3>
           <p>Connect your account to browse liked songs and playlists. MetroWave matches tracks to YouTube Music for playback.</p>
         </article>
+      </div>
+      <div class="source-carousel-controls" hidden>
+        <div class="source-carousel-options" role="group" aria-label="Choose a music source">
+          <button class="icon-button" type="button" data-slide="0" aria-label="Show SoundCloud" aria-controls="source-cards" aria-pressed="true" title="SoundCloud"><span class="icon icon-soundcloud" aria-hidden="true"></span></button>
+          <button class="icon-button" type="button" data-slide="1" aria-label="Show YouTube Music" aria-controls="source-cards" aria-pressed="false" title="YouTube Music"><span class="icon icon-youtubemusic" aria-hidden="true"></span></button>
+          <button class="icon-button" type="button" data-slide="2" aria-label="Show Spotify" aria-controls="source-cards" aria-pressed="false" title="Spotify"><span class="icon icon-spotify" aria-hidden="true"></span></button>
+        </div>
+        <button class="icon-button source-carousel-playback" type="button" aria-label="Pause automatic source changes" title="Pause automatic source changes"><span class="icon icon-pause" aria-hidden="true"></span></button>
       </div>
       <div class="extras">
         <div><span class="extra-icon"><span class="icon icon-puzzle"></span></span><div><h3>Optional add-ons</h3><p>Add compatible music sources and choose their playback priority.</p></div></div>
