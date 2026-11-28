@@ -124,7 +124,25 @@ const sources = {
   spotify: { name: "Spotify", detail: "Bring your library along", icon: "spotify" },
 };
 const art = document.querySelector(".hero-art");
-const vinyl = art.querySelector(".vinyl");
+const recordButton = art.querySelector(".record-button");
+
+recordButton.addEventListener("click", () => {
+  const paused = art.dataset.recordMotion === "playing";
+  art.dataset.recordMotion = paused ? "paused" : "playing";
+  const action = paused ? "Resume record animation" : "Pause record animation";
+  recordButton.setAttribute("aria-label", action);
+  recordButton.title = action;
+  recordButton.firstElementChild.className = paused ? "icon icon-play" : "icon icon-pause";
+});
+
+function updateRecordButton() {
+  recordButton.hidden = reducedMotion.matches;
+}
+
+art.dataset.recordMotion = "playing";
+reducedMotion.addEventListener("change", updateRecordButton);
+updateRecordButton();
+
 const artTitle = art.querySelector(".art-player-text strong");
 const artDetail = art.querySelector(".art-player-text span");
 const artIcon = art.querySelector(".art-source .icon");
@@ -142,8 +160,5 @@ picker.addEventListener("click", (event) => {
   artTitle.textContent = source.name;
   artDetail.textContent = source.detail;
   artIcon.className = "icon icon-" + source.icon;
-
-  vinyl.classList.remove("vinyl-twist");
-  requestAnimationFrame(() => requestAnimationFrame(() => vinyl.classList.add("vinyl-twist")));
 });
 picker.hidden = false;

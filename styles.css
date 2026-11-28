@@ -110,6 +110,8 @@ button { font: inherit; cursor: pointer; }
 .icon-youtubemusic { --icon: url("./assets/icons/simple-icons/youtubemusic.svg"); }
 .icon-spotify { --icon: url("./assets/icons/simple-icons/spotify.svg"); }
 .icon-audio-lines { --icon: url("./assets/icons/audio-lines.svg"); }
+.icon-pause { --icon: url("./assets/icons/pause.svg"); }
+.icon-play { --icon: url("./assets/icons/play.svg"); }
 .icon-sun { --icon: url("./assets/icons/sun.svg"); }
 .icon-moon { --icon: url("./assets/icons/moon.svg"); }
 .icon-menu { --icon: url("./assets/icons/menu.svg"); }
@@ -199,8 +201,9 @@ button { font: inherit; cursor: pointer; }
 .vinyl-grooves { position: absolute; inset: 5%; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 5px, #bfa4e835 6px 7px); }
 .vinyl-label { position: relative; width: 45%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--art-accent); color: var(--art-ink); transition: background-color 320ms; }
 .vinyl-label .icon { width: 58%; height: 58%; }
-.vinyl-twist { animation: turn-record 550ms var(--motion); }
-@keyframes turn-record { from { transform: rotate(-51deg) scale(.97); } to { transform: rotate(-24deg); } }
+.record-button { position: absolute; z-index: 2; top: 24px; right: 32px; width: 44px; height: 44px; background: #3d2a58; color: #faf2ff; }
+.record-button:hover { background: #533773; }
+.record-button:focus-visible { outline-color: var(--art-accent); }
 .art-flower {
   position: absolute; top: 56%; left: 10%; width: 21%; aspect-ratio: 1; background: var(--art-flower);
   border-radius: 31%; transform: rotate(-13deg);
@@ -311,6 +314,7 @@ button { font: inherit; cursor: pointer; }
   .download-section { border-radius: 30px 52px 30px 30px; }
   .hero-art { min-height: 303px; }
   .art-caption { left: 17px; top: 15px; }
+  .record-button { right: 20px; top: 13px; }
   .art-player { min-height: 58px; padding: 6px; }
   .art-source { display: none; }
   .art-player-text { padding-left: 6px; }
@@ -324,6 +328,9 @@ button { font: inherit; cursor: pointer; }
   .source-picker { gap: 0; padding: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .hero-art[data-record-motion] .vinyl { animation: spin-record 16s linear infinite; }
+  .hero-art[data-record-motion="paused"] .vinyl { animation-play-state: paused; }
+  @keyframes spin-record { from { transform: rotate(-24deg); } to { transform: rotate(336deg); } }
   .intro-brand { animation: enter-intro-brand 460ms var(--motion) both; }
   :root.theme-reveal::view-transition { pointer-events: none; }
   :root.theme-reveal::view-transition-old(root),
