@@ -222,8 +222,7 @@ button { font: inherit; cursor: pointer; }
 .section { margin-top: clamp(55px, 8vw, 109px); }
 .sources-section { margin-top: clamp(35px, 4vw, 57px); }
 .section-heading { margin-bottom: 30px; }
-.section-label { color: var(--accent); font-size: .87rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
-.section-heading > p:last-child:not(.section-label) { margin-top: 14px; color: var(--muted); font-size: 1.07rem; }
+.section-heading > p { margin-top: 14px; color: var(--muted); font-size: 1.07rem; }
 .source-grid, .extras, .team-grid { display: grid; gap: 12px; }
 .source-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .source-card { color: var(--dark-text); min-height: 245px; padding: clamp(22px, 3vw, 35px); border-radius: 32px; }
@@ -244,8 +243,7 @@ button { font: inherit; cursor: pointer; }
 .extras p { color: var(--muted); }
 
 .download-section { background: var(--surface-purple); color: #fcf5ff; border-radius: 42px 78px 42px 42px; display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 68px); padding: clamp(27px, 5vw, 68px); }
-.download-copy .section-label { color: var(--primary); }
-.download-copy > p:last-child { color: #e9dcf5; margin-top: 18px; font-size: 1.07rem; max-width: 360px; }
+.download-copy > p { color: #e9dcf5; margin-top: 18px; font-size: 1.07rem; max-width: 360px; }
 .download-section :focus-visible { outline-color: var(--primary); }
 .download-links { display: grid; gap: 8px; }
 .platform { display: grid; align-items: center; grid-template-columns: auto 1fr auto; gap: 13px; min-width: 0; min-height: 78px; padding: 11px 15px; border-radius: 21px; background: #412b5e; }
