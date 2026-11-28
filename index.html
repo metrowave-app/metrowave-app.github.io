@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ed">
+  <meta name="description" content="MetroWave is an open-source music client for SoundCloud, with YouTube Music search and a connected Spotify library.">
+  <title>MetroWave — Find your frequency</title>
+  <link rel="icon" href="./assets/metrowave.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell wrap">
+      <a class="wordmark" href="./" aria-label="MetroWave home"><img src="./assets/metrowave.svg" width="36" height="36" alt="">MetroWave</a>
+      <button class="icon-button menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav" hidden><span class="icon icon-menu"></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#sources">Sources</a>
+        <a href="#download">Download</a>
+        <a href="#team">Team</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button theme-button" type="button" aria-label="Dark theme" aria-pressed="false" hidden><span class="icon icon-moon"></span></button>
+        <a class="button button-outline github-button" href="https://github.com/metrowave-app/metrowave"><span class="icon icon-github"></span><span>GitHub</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="chip hero-chip"><span class="icon icon-audio-lines"></span> Open-source music client</div>
+        <h1 id="hero-title">Find your<br><span>frequency.</span></h1>
+        <p>Explore SoundCloud, search YouTube Music, and bring your Spotify library into one expressive music client.</p>
+        <div class="button-group">
+          <a class="button button-primary" href="#download"><span class="icon icon-download"></span>Get MetroWave</a>
+          <a class="button button-outline" href="#sources">Explore sources</a>
+        </div>
+      </div>
+
+      <div class="hero-art" data-source="soundcloud">
+        <div class="art-grid" aria-hidden="true"></div>
+        <div class="art-orbit" aria-hidden="true"></div>
+        <div class="art-caption"><span class="icon icon-audio-lines"></span><span>MetroWave</span></div>
+        <div class="vinyl" aria-hidden="true">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-label"><span class="icon icon-audio-lines"></span></div>
+        </div>
+        <div class="art-flower" aria-hidden="true"></div>
+        <div class="art-spark" aria-hidden="true"></div>
+        <div class="art-player">
+          <div class="art-source" aria-hidden="true"><span class="icon icon-cloud"></span></div>
+          <div class="art-player-text" aria-live="polite"><strong>SoundCloud</strong><span>Explore the built-in catalog</span></div>
+          <div class="source-picker" role="group" aria-label="Preview a music source" hidden>
+            <button type="button" aria-label="SoundCloud" aria-pressed="true" data-source="soundcloud"><span class="icon icon-cloud"></span></button>
+            <button type="button" aria-label="YouTube Music" aria-pressed="false" data-source="youtube"><span class="icon icon-circle-play"></span></button>
+            <button type="button" aria-label="Spotify" aria-pressed="false" data-source="spotify"><span class="icon icon-audio-lines"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sources-section" id="sources" aria-labelledby="sources-title">
+      <div class="section-heading">
+        <p class="section-label">Music sources</p>
+        <h2 id="sources-title">Three ways to listen.</h2>
+        <p>Find something new or pick up where you left off.</p>
+      </div>
+      <div class="source-grid">
+        <article class="source-card card-peach">
+          <div class="source-icon"><span class="icon icon-cloud"></span></div>
+          <p class="card-label">Built-in catalog</p>
+          <h3>SoundCloud</h3>
+          <p>Search tracks, explore charts and recommendations, and open supported SoundCloud links.</p>
+        </article>
+        <article class="source-card card-lilac">
+          <div class="source-icon"><span class="icon icon-circle-play"></span></div>
+          <p class="card-label">Search &amp; playback</p>
+          <h3>YouTube Music</h3>
+          <p>Search for songs on YouTube Music and play the results right in MetroWave.</p>
+        </article>
+        <article class="source-card card-lime">
+          <div class="source-icon"><span class="icon icon-audio-lines"></span></div>
+          <p class="card-label">Connected library</p>
+          <h3>Spotify</h3>
+          <p>Connect your account to browse liked songs and playlists. MetroWave matches tracks to YouTube Music for playback.</p>
+        </article>
+      </div>
+      <div class="extras">
+        <div><span class="extra-icon"><span class="icon icon-puzzle"></span></span><div><h3>Optional add-ons</h3><p>Add compatible music sources and choose their playback priority.</p></div></div>
+        <div><span class="extra-icon"><span class="icon icon-history"></span></span><div><h3>Listening history</h3><p>Jump back into your recently played tracks.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section download-section" id="download" aria-labelledby="download-title">
+      <div class="download-copy">
+        <p class="section-label">Download</p>
+        <h2 id="download-title">Take the wave<br>with you.</h2>
+        <p>MetroWave is in active development. The latest builds are available on GitHub as beta releases.</p>
+      </div>
+      <div class="download-links">
+        <a class="platform" href="https://github.com/metrowave-app/metrowave/releases/download/v0.1.1-beta.1/MetroWave.apk">
+          <span class="platform-icon"><span class="icon icon-smartphone"></span></span>
+          <span><strong>Android</strong><small>Debug-signed APK</small></span>
+          <span class="icon icon-download" aria-hidden="true"></span>
+        </a>
+        <a class="platform" href="https://github.com/metrowave-app/metrowave/releases/download/v0.1.1-beta.1/MetroWave.ipa">
+          <span class="platform-icon"><span class="icon icon-apple"></span></span>
+          <span><strong>iOS <span class="platform-badge">Experimental</span></strong><small>Unsigned IPA · requires signing or sideloading</small></span>
+          <span class="icon icon-download" aria-hidden="true"></span>
+        </a>
+        <a class="releases-link" href="https://github.com/metrowave-app/metrowave/releases"><span class="icon icon-github"></span>Browse all releases</a>
+      </div>
+    </section>
+
+    <section class="section team-section" id="team" aria-labelledby="team-title">
+      <div class="section-heading">
+        <p class="section-label">The team</p>
+        <h2 id="team-title">Meet the makers.</h2>
+      </div>
+      <div class="team-grid">
+        <a class="person" href="https://github.com/szponciciel00">
+          <img src="./assets/team/szponciciel00.png" width="72" height="72" alt="" loading="lazy">
+          <span><strong>szponciciel00</strong><small>Founder</small></span>
+          <span class="icon icon-github" aria-hidden="true"></span>
+        </a>
+        <a class="person" href="https://github.com/Enlvis">
+          <img src="./assets/team/enlvis.png" width="72" height="72" alt="" loading="lazy">
+          <span><strong>Enlvis_</strong><small>Developer</small></span>
+          <span class="icon icon-github" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="wordmark" href="./"><img src="./assets/metrowave.svg" width="36" height="36" alt="">MetroWave</a>
+        <p>An independent, unofficial client. A community fork of <a href="https://github.com/MetrolistGroup/Metrolist">Metrolist</a>.</p>
+      </div>
+      <nav aria-label="Project links">
+        <a href="https://github.com/metrowave-app/metrowave">Source code</a>
+        <a href="https://github.com/metrowave-app/metrowave/issues">Report an issue</a>
+        <a href="https://github.com/metrowave-app/metrowave/blob/main/LICENSE">GPL-3.0</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
