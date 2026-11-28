@@ -300,6 +300,24 @@ button { font: inherit; cursor: pointer; }
   .header-actions { gap: 3px; }
   .source-picker { gap: 0; padding: 0; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-reveal::view-transition { pointer-events: none; }
+  :root.theme-reveal::view-transition-old(root),
+  :root.theme-reveal::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root.theme-reveal::view-transition-new(root) {
+    animation: reveal-theme 420ms cubic-bezier(.2, 0, 0, 1) both;
+  }
+  @keyframes reveal-theme {
+    from { clip-path: circle(0 at var(--theme-origin)); }
+    to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+  }
+  .theme-fade :is(body, .site-header, .extras > div) {
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

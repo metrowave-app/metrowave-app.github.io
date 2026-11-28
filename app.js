@@ -1,5 +1,9 @@
 const themeButton = document.querySelector(".theme-button");
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const root = document.documentElement;
+let selectedTheme;
+let activeThemeTransition;
 
 function savedTheme() {
   try {
@@ -10,29 +14,65 @@ function savedTheme() {
 }
 
 function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
+  root.dataset.theme = theme;
   const dark = theme === "dark";
   themeButton.setAttribute("aria-pressed", String(dark));
   themeButton.firstElementChild.className = dark ? "icon icon-sun" : "icon icon-moon";
   document.querySelector('meta[name="theme-color"]').content = dark ? "#1a1424" : "#fbf8ff";
 }
 
-function applyPreferredTheme() {
+function changeTheme(theme, animate = true) {
+  if (theme === selectedTheme) return;
+  selectedTheme = theme;
+
+  activeThemeTransition?.skipTransition();
+  if (!animate || reducedMotion.matches || typeof document.startViewTransition !== "function") {
+    if (animate && !reducedMotion.matches) root.classList.add("theme-fade");
+    applyTheme(theme);
+    return;
+  }
+
+  const button = themeButton.getBoundingClientRect();
+  const x = button.left + button.width / 2;
+  const y = button.top + button.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+  root.style.setProperty("--theme-origin", `${x}px ${y}px`);
+  root.style.setProperty("--theme-radius", `${Math.ceil(radius)}px`);
+  root.classList.add("theme-reveal");
+
+  const transition = document.startViewTransition(() => {
+    if (theme === selectedTheme) applyTheme(theme);
+  });
+  activeThemeTransition = transition;
+  // A newer choice can skip this transition before its animation starts.
+  transition.ready.catch(() => {});
+
+  const clearTransition = () => {
+    if (activeThemeTransition !== transition) return;
+    activeThemeTransition = null;
+    root.classList.remove("theme-reveal");
+  };
+  transition.finished.then(clearTransition, clearTransition);
+}
+
+function preferredTheme() {
   const saved = savedTheme();
-  applyTheme(saved === "light" || saved === "dark" ? saved : systemTheme.matches ? "dark" : "light");
+  if (saved === "light" || saved === "dark") return saved;
+  return systemTheme.matches ? "dark" : "light";
 }
 
 themeButton.addEventListener("click", () => {
-  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  applyTheme(theme);
+  const theme = selectedTheme === "dark" ? "light" : "dark";
+  changeTheme(theme);
   try {
     localStorage.setItem("metrowave-theme", theme);
   } catch {
     // The current document still reflects the user's choice when storage is unavailable.
   }
 });
-systemTheme.addEventListener("change", applyPreferredTheme);
-applyPreferredTheme();
+systemTheme.addEventListener("change", () => changeTheme(preferredTheme()));
+changeTheme(preferredTheme(), false);
 themeButton.hidden = false;
 
 const menuButton = document.querySelector(".menu-button");
