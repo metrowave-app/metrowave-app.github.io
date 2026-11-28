@@ -14,7 +14,7 @@ function applyTheme(theme) {
   const dark = theme === "dark";
   themeButton.setAttribute("aria-pressed", String(dark));
   themeButton.firstElementChild.className = dark ? "icon icon-sun" : "icon icon-moon";
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#1b1e16" : "#f7f6ed";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#1a1424" : "#fbf8ff";
 }
 
 function applyPreferredTheme() {
